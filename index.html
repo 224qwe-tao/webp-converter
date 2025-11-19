@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WebP to PNG & Website Image Downloader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>WebP → PNG Converter & Image Downloader</h1>
+    <p class="subtitle">Convert local WebP files or grab all images from a website URL.</p>
+  </header>
+
+  <main class="container">
+    <!-- WebP to PNG Converter -->
+    <section class="card">
+      <h2>1. WebP → PNG Converter</h2>
+      <p>Select one or more <strong>.webp</strong> images. They will be converted in your browser (no upload).</p>
+
+      <div class="drop-area" id="dropArea">
+        <p>Drag &amp; drop WebP files here<br><span>or</span></p>
+        <label class="btn">
+          Choose Files
+          <input id="webpInput" type="file" accept="image/webp" multiple hidden />
+        </label>
+      </div>
+
+      <div id="convertStatus" class="status"></div>
+
+      <!-- Toolbar: download all PNGs & download ZIP -->
+      <div class="toolbar">
+        <button id="downloadAllConvertedBtn" class="btn btn-secondary" disabled>
+          Download All PNGs
+        </button>
+        <button id="downloadZipBtn" class="btn btn-secondary" disabled>
+          Download PNGs as ZIP
+        </button>
+      </div>
+
+      <div class="output-list" id="convertedList"></div>
+    </section>
+
+    <!-- Website Image Downloader -->
+    <section class="card">
+      <h2>2. Download All Images from Website</h2>
+      <p>Enter a website URL. The tool will read the HTML, find all image sources (including WebP) and create download links.</p>
+
+      <form id="siteForm" class="site-form">
+        <input
+          id="siteUrl"
+          type="url"
+          required
+          placeholder="https://example.com"
+        />
+        <button type="submit" class="btn">Fetch Images</button>
+      </form>
+
+      <p class="note">
+        Note: This runs in your browser. It may not work for sites that block cross-origin requests or require login.
+      </p>
+
+      <div id="siteStatus" class="status"></div>
+
+      <div class="toolbar">
+        <button id="downloadAllBtn" class="btn btn-secondary" disabled>
+          Download All Images
+        </button>
+      </div>
+
+      <div class="output-list" id="siteImageList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with HTML, CSS &amp; JavaScript. All processing is done locally in your browser.</p>
+  </footer>
+
+  <!-- JSZip for ZIP creation -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
