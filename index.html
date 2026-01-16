@@ -1,83 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <title>WebP to PNG & Website Image Downloader</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Converter Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    </head>
 <body>
-  <header class="app-header">
-    <h1>WebP → PNG Converter & Image Downloader</h1>
-    <p class="subtitle">Convert local WebP files or grab all images from a website URL.</p>
-  </header>
 
-  <main class="container">
-    <!-- WebP to PNG Converter -->
-    <section class="card">
-      <h2>1. WebP → PNG Converter</h2>
-      <p>Select one or more <strong>.webp</strong> images. They will be converted in your browser (no upload).</p>
+    <header>
+        <h1>Image Format Converter</h1>
+        <button id="clear-btn" onclick="clearAll()">Clear All Images</button>
+    </header>
 
-      <div class="drop-area" id="dropArea">
-        <p>Drag &amp; drop WebP files here<br><span>or</span></p>
-        <label class="btn">
-          Choose Files
-          <input id="webpInput" type="file" accept="image/webp" multiple hidden />
-        </label>
-      </div>
+    <div class="container">
+        
+        <div class="panel">
+            <h2>WebP → PNG</h2>
+            <div class="upload-area" onclick="document.getElementById('leftInput').click()">
+                <p>點擊上傳或拖曳圖片</p>
+                <span class="upload-btn">選擇 WebP 圖片</span>
+                <input type="file" id="leftInput" accept="image/webp" multiple onchange="handleLeftFiles(this.files)">
+            </div>
+            
+            <div class="image-list" id="left-list"></div>
 
-      <div id="convertStatus" class="status"></div>
+            <div class="action-area" id="left-actions" style="display: none;">
+                <button class="action-btn" onclick="downloadAll('left')">Download All Images</button>
+                <button class="action-btn zip-btn" onclick="downloadZip('left')">Download Images as ZIP</button>
+            </div>
+        </div>
 
-      <!-- Toolbar: download all PNGs & download ZIP -->
-      <div class="toolbar">
-        <button id="downloadAllConvertedBtn" class="btn btn-secondary" disabled>
-          Download All PNGs
-        </button>
-        <button id="downloadZipBtn" class="btn btn-secondary" disabled>
-          Download PNGs as ZIP
-        </button>
-      </div>
+        <div class="panel">
+            <div class="panel-header">
+                <h2 id="right-title">PNG → JPG</h2>
+                <button class="switch-btn" onclick="toggleRightMode()">⇄ 切換為 JPG to PNG</button>
+            </div>
+            
+            <div class="upload-area" onclick="document.getElementById('rightInput').click()">
+                <p>點擊上傳或拖曳圖片</p>
+                <span class="upload-btn" id="right-btn-text" style="background-color: #8e44ad;">選擇 PNG 圖片</span>
+                <input type="file" id="rightInput" accept="image/png" multiple onchange="handleRightFiles(this.files)">
+            </div>
 
-      <div class="output-list" id="convertedList"></div>
-    </section>
+            <div class="image-list" id="right-list"></div>
 
-    <!-- Website Image Downloader -->
-    <section class="card">
-      <h2>2. Download All Images from Website</h2>
-      <p>Enter a website URL. The tool will read the HTML, find all image sources (including WebP) and create download links.</p>
+            <div class="action-area" id="right-actions" style="display: none;">
+                <button class="action-btn" onclick="downloadAll('right')">Download All Images</button>
+                <button class="action-btn zip-btn" onclick="downloadZip('right')">Download Images as ZIP</button>
+            </div>
+        </div>
 
-      <form id="siteForm" class="site-form">
-        <input
-          id="siteUrl"
-          type="url"
-          required
-          placeholder="https://example.com"
-        />
-        <button type="submit" class="btn">Fetch Images</button>
-      </form>
+    </div>
 
-      <p class="note">
-        Note: This runs in your browser. It may not work for sites that block cross-origin requests or require login.
-      </p>
-
-      <div id="siteStatus" class="status"></div>
-
-      <div class="toolbar">
-        <button id="downloadAllBtn" class="btn btn-secondary" disabled>
-          Download All Images
-        </button>
-      </div>
-
-      <div class="output-list" id="siteImageList"></div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>Built with HTML, CSS &amp; JavaScript. All processing is done locally in your browser.</p>
-  </footer>
-
-  <!-- JSZip for ZIP creation -->
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
